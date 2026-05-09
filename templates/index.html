@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduStream | Premium Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .section-padding { padding: 120px 0; }
+        .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; }
+        .feature-icon-box {
+            width: 60px; height: 60px; border-radius: 16px;
+            background: var(--gradient-hero); display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; box-shadow: var(--shadow-glow);
+        }
+        .course-gallery { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
+        .course-gallery::-webkit-scrollbar { display: none; }
+        .gallery-card { min-width: 300px; border-radius: 24px; overflow: hidden; position: relative; border: 1px solid var(--border-light); }
+        .gallery-card img { width: 100%; height: 200px; object-fit: cover; transition: 0.5s; }
+        .gallery-card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg glass-nav fixed-top px-4 py-3">
+    <div class="container-fluid">
+        <a class="navbar-brand font-heading text-white fs-3 fw-bold" href="/">EDUSTREAM<span class="text-gradient">.</span></a>
+        <div class="ms-auto d-flex gap-3">
+            <a href="#about" class="btn btn-link text-white text-decoration-none fw-bold d-none d-md-block">About</a>
+            <a href="#curriculum" class="btn btn-link text-white text-decoration-none fw-bold d-none d-md-block">Curriculum</a>
+            <a href="/login" class="btn-premium-outline text-decoration-none ms-3">Login</a>
+            <a href="/register" class="btn-premium text-decoration-none">Join Now</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 1. Hero Section -->
+<section class="hero-section text-center animate-fade-in-up">
+    <div class="container">
+        <div class="badge border border-highlight text-white rounded-pill px-4 py-2 mb-4 font-heading" style="background: rgba(255,255,255,0.05);">
+            <span style="color: var(--accent-secondary);">New Feature:</span> Advanced MySQL Integration Live
+        </div>
+        <h1 class="display-1 fw-bolder mb-4">Engineering Education,<br><span class="text-gradient">Reimagined.</span></h1>
+        <p class="text-secondary fs-4 mb-5 mx-auto" style="max-width: 700px;">Specialized 4th Semester CSE modules for Distributed Computing, AI, and comprehensive DBMS tracking.</p>
+        
+        <div class="d-flex gap-3 justify-content-center mb-5 pb-4">
+            <a href="/register" class="btn-premium fs-5 px-5 py-3 text-decoration-none">Start Learning Free</a>
+            <a href="#about" class="btn-premium-outline fs-5 px-5 py-3 text-decoration-none">Explore Platform</a>
+        </div>
+        
+        <div class="mx-auto position-relative" style="max-width: 1000px;">
+            <div style="position: absolute; top: -20px; left: -20px; right: -20px; bottom: -20px; background: var(--gradient-hero); filter: blur(50px); opacity: 0.3; z-index: -1;"></div>
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80" 
+                 class="img-fluid rounded-4 shadow-card" style="border: 1px solid var(--border-light);" alt="Code Dashboard">
+        </div>
+    </div>
+</section>
+
+<!-- 2. Features Grid Section -->
+<section class="container section-padding animate-fade-in-up delay-100">
+    <div class="text-center mb-5 pb-3">
+        <h2 class="display-4 fw-bolder font-heading text-white">Why EduStream?</h2>
+        <p class="text-secondary fs-5 mx-auto" style="max-width: 600px;">Built specifically for modern computer science students to master complex concepts.</p>
+    </div>
+    
+    <div class="bento-container">
+        <div class="glass-card">
+            <div class="feature-icon-box">🤖</div>
+            <h3 class="fw-bold font-heading mb-3 text-white">AI Recommendations</h3>
+            <p class="text-secondary mb-0">Our recommendation engine analyzes your performance and suggests customized paths to master DBMS and Distributed Systems.</p>
+        </div>
+        <div class="glass-card">
+            <div class="feature-icon-box">☁️</div>
+            <h3 class="fw-bold font-heading mb-3 text-white">Cloud Synced</h3>
+            <p class="text-secondary mb-0">Your progress, notes, and lab environments are instantly synced across all devices via our secure Flask backend.</p>
+        </div>
+        <div class="glass-card" style="background: var(--gradient-surface);">
+            <div class="feature-icon-box" style="background: white; color: var(--bg-base);">⚡</div>
+            <h3 class="fw-bold font-heading mb-3 text-gradient">Interactive Labs</h3>
+            <p class="text-secondary mb-0">Don't just watch videos. Practice SQL queries and Python code directly within our browser-based environments.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 3. About Section (Split Layout) -->
+<section id="about" class="container section-padding">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6 position-relative">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow-card border border-highlight" alt="Students Learning">
+            <div class="glass-card position-absolute bottom-0 end-0 m-4 p-4 d-none d-md-block" style="width: 250px;">
+                <h2 class="text-gradient font-heading fw-bold m-0">10k+</h2>
+                <p class="text-white m-0">Active Students</p>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="display-5 fw-bolder font-heading text-white mb-4">Bridging the gap between theory and code.</h2>
+            <p class="text-secondary fs-5 mb-4">EduStream was founded with a single mission: to provide 4th Semester CSE students with the exact resources they need. We eliminate the noise and focus strictly on high-yield topics like Multimedia, DBMS architecture, and distributed networks.</p>
+            <ul class="list-unstyled text-white fs-5 d-flex flex-column gap-3 mb-5">
+                <li><span style="color: var(--accent-primary);" class="me-2">✔</span> Curated specifically for 2026 Syllabus</li>
+                <li><span style="color: var(--accent-primary);" class="me-2">✔</span> Expert-led masterclasses</li>
+                <li><span style="color: var(--accent-primary);" class="me-2">✔</span> Peer-to-peer code review system</li>
+            </ul>
+            <a href="/register" class="btn-premium px-5 py-3 text-decoration-none d-inline-block">Get Started Today</a>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Curriculum Overview -->
+<section id="curriculum" class="container-fluid section-padding" style="background: rgba(0,0,0,0.3); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+    <div class="container text-center mb-5 pb-2">
+        <h2 class="display-4 fw-bolder font-heading text-white">Explore the Curriculum</h2>
+        <p class="text-secondary fs-5">Premium video modules crafted by industry veterans.</p>
+    </div>
+    
+    <div class="container-fluid px-md-5">
+        <div class="course-gallery">
+            <div class="gallery-card glass-card p-0">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=500&q=80" alt="Coding">
+                <div class="p-4">
+                    <span class="badge bg-primary mb-2">Python</span>
+                    <h4 class="text-white font-heading fw-bold">Advanced Python Algorithms</h4>
+                </div>
+            </div>
+            <div class="gallery-card glass-card p-0">
+                <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=500&q=80" alt="Data">
+                <div class="p-4">
+                    <span class="badge bg-success mb-2">DBMS</span>
+                    <h4 class="text-white font-heading fw-bold">Mastering SQL & NoSQL</h4>
+                </div>
+            </div>
+            <div class="gallery-card glass-card p-0">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" alt="Network">
+                <div class="p-4">
+                    <span class="badge bg-warning text-dark mb-2">Networks</span>
+                    <h4 class="text-white font-heading fw-bold">Distributed Systems Intro</h4>
+                </div>
+            </div>
+            <div class="gallery-card glass-card p-0">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80" alt="Cyber">
+                <div class="p-4">
+                    <span class="badge bg-danger mb-2">Security</span>
+                    <h4 class="text-white font-heading fw-bold">Cybersecurity Basics</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. CTA Section -->
+<section class="container section-padding text-center">
+    <div class="glass-card p-5" style="background: var(--gradient-hero);">
+        <h2 class="display-4 fw-bolder font-heading text-white mb-4">Ready to elevate your skills?</h2>
+        <p class="text-white opacity-75 fs-4 mb-5 mx-auto" style="max-width: 600px;">Join thousands of computer science students already learning on EduStream.</p>
+        <a href="/register" class="btn btn-light rounded-pill px-5 py-3 fs-5 fw-bold text-dark border-0 shadow">Create Free Account</a>
+    </div>
+</section>
+
+<footer class="text-center py-5 text-tertiary font-heading" style="border-top: 1px solid var(--border-light);">
+    <h3 class="text-white fw-bold mb-3">EDUSTREAM<span class="text-gradient">.</span></h3>
+    <p>© 2026 EduStream Platform. Engineered for the future.</p>
+</footer>
+
+</body>
+</html>

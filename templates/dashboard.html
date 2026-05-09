@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduStream | Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            width: 280px;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-light);
+            padding: 2rem;
+            z-index: 100;
+        }
+        .main-content {
+            margin-left: 280px;
+            padding: 3rem;
+            min-height: 100vh;
+        }
+        .nav-link-custom {
+            color: var(--text-secondary);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+        }
+        .nav-link-custom:hover, .nav-link-custom.active {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+        }
+        .nav-link-custom.active {
+            border-left: 4px solid var(--accent-primary);
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+        }
+        .course-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-light);
+            transition: 0.5s;
+        }
+        .glass-card:hover .course-thumb {
+            transform: scale(1.05);
+        }
+        .card-completed {
+            border-color: #10b981 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1) !important;
+        }
+        .card-enrolled {
+            border-color: var(--accent-primary) !important;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.1) !important;
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar d-flex flex-column animate-fade-in-up">
+    <h2 class="fw-bold mb-5 font-heading text-white">ES<span class="text-gradient">.</span></h2>
+    <div class="d-flex flex-column gap-2 mb-auto">
+        <a href="/dashboard" class="nav-link-custom active">Overview</a>
+        <a href="/recommendations" class="nav-link-custom">Recommendations</a>
+        <a href="/profile" class="nav-link-custom">Profile</a>
+        <a href="/certificates" class="nav-link-custom">Certificates</a>
+    </div>
+    <a href="/logout" class="btn-premium-outline mt-auto text-center text-decoration-none border-danger text-danger">Sign Out</a>
+</aside>
+
+<main class="main-content animate-fade-in-up delay-100">
+    <header class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="fw-bolder text-white font-heading">Welcome back, <span class="text-gradient">{{ session['user_name'] }}</span></h1>
+            <p class="text-secondary">Tracking 4th Semester CSE Curriculum.</p>
+        </div>
+        <form action="/dashboard" method="GET" class="search-pill d-flex align-items-center" style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 100px; padding: 5px 15px; width: 350px;">
+            <input type="text" name="search" class="border-0 bg-transparent text-white w-100 py-2 px-3" placeholder="Search courses..." style="outline:none;" value="{{ request.args.get('search', '') }}">
+            <button type="submit" style="display: none;"></button>
+        </form>
+    </header>
+
+    {% if my_courses %}
+    <h3 class="fw-bold font-heading text-white mb-4 mt-5">My Enrolled Courses</h3>
+    <div class="bento-container mb-5">
+        {% for course in my_courses %}
+        <div class="glass-card d-flex flex-column p-0 {% if course.status == 'completed' %}card-completed{% else %}card-enrolled{% endif %}">
+            <div style="overflow: hidden; position: relative;">
+                {% if course.status == 'completed' %}
+                <div style="position: absolute; top: 10px; right: 10px; background: #10b981; color: white; padding: 5px 10px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; z-index: 10;">Completed ✓</div>
+                {% endif %}
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80" class="course-thumb" alt="Course Image">
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="mb-3">
+                    <span class="badge" style="background: rgba(99, 102, 241, 0.2); color: var(--accent-primary); padding: 8px 12px; font-size: 0.8rem; border-radius: 8px;">{{ course.category }}</span>
+                </div>
+                <h4 class="fw-bold font-heading text-white mb-4">{{ course.title }}</h4>
+                <a href="/learn/{{ course.course_id }}" class="btn-premium w-100 text-center text-decoration-none mt-auto">{% if course.status == 'completed' %}Review Course ↺{% else %}Watch Lesson <span>▶</span>{% endif %}</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h3 class="fw-bold font-heading text-white mb-4">Discover More Courses</h3>
+    {% endif %}
+
+    <div class="bento-container">
+        {% if not request.args.get('search') %}
+        <!-- Hero Course -->
+        <div class="glass-card p-0" style="grid-column: 1 / -1; background: var(--gradient-hero); border: none; overflow: hidden; display: flex;">
+            <div class="p-5" style="flex: 1;">
+                <h2 class="fw-bold font-heading text-white mb-3">Database Management Systems</h2>
+                <p class="text-white opacity-75 fs-5">Track SQL Normalization and ER Modeling.</p>
+                <a href="/enroll/3" class="btn btn-light rounded-pill px-4 py-2 mt-3 fw-bold text-dark border-0 shadow-sm text-decoration-none d-inline-block">Resume Journey</a>
+            </div>
+            <div class="d-none d-md-block" style="flex: 1;">
+                <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80" alt="DBMS" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not courses and request.args.get('search') %}
+        <div class="text-center py-5 w-100" style="grid-column: 1 / -1;">
+            <div class="glass-card py-5">
+                <h3 class="text-white mb-3">No courses found matching "{{ request.args.get('search') }}"</h3>
+                <p class="text-secondary mb-4">Try searching for something else like "Python" or "Web".</p>
+                <a href="/dashboard" class="btn-premium d-inline-block text-decoration-none">Browse All Courses</a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% for course in courses %}
+        <div class="glass-card d-flex flex-column p-0">
+            <div style="overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=500&q=80" class="course-thumb" alt="Course Image">
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="mb-3">
+                    <span class="badge" style="background: rgba(99, 102, 241, 0.2); color: var(--accent-primary); padding: 8px 12px; font-size: 0.8rem; border-radius: 8px;">{{ course.category }}</span>
+                </div>
+                <h4 class="fw-bold font-heading text-white mb-3">{{ course.title }}</h4>
+                <p class="text-tertiary small mb-4 flex-grow-1">{{ course.description if course.description else "Master the fundamentals of " ~ course.title }}</p>
+                <a href="/enroll/{{ course.course_id }}" class="text-decoration-none mt-auto fw-bold" style="color: var(--accent-primary); display: flex; align-items: center; gap: 8px;">
+                    Enroll Now <span style="font-size: 1.2rem;">→</span>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

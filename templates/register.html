@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EduStream | Create Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar glass-nav fixed-top px-4 py-3">
+        <div class="container">
+            <a class="navbar-brand font-heading text-white fs-3 fw-bold" href="/">EDUSTREAM<span
+                    class="text-gradient">.</span></a>
+            <div class="ms-auto d-flex align-items-center">
+                <a href="/login" class="text-secondary text-decoration-none fw-bold small">SIGN IN INSTEAD</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="container d-flex align-items-center justify-content-center"
+        style="min-height: 100vh; padding-top: 100px;">
+        <div class="col-lg-5 col-md-8 w-100 animate-fade-in-up">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bolder mb-3 text-white">Join <span class="text-gradient">EduStream</span></h1>
+                <p class="text-secondary">Create an account to start your learning journey.</p>
+            </div>
+
+            <div class="glass-card p-5">
+                <form action="/register" method="POST">
+                    <div class="mb-4">
+                        <label class="form-label text-tertiary small fw-bold font-heading mb-2">FULL NAME</label>
+                        <input type="text" name="name" class="form-control premium-input w-100" placeholder="John Doe"
+                            required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-tertiary small fw-bold font-heading mb-2">EMAIL ADDRESS</label>
+                        <input type="email" name="email" class="form-control premium-input w-100"
+                            placeholder="john@example.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-tertiary small fw-bold font-heading mb-2">PASSWORD</label>
+                        <input type="password" name="password" class="form-control premium-input w-100"
+                            placeholder="••••••••" required>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label text-tertiary small fw-bold font-heading mb-2">INTERESTS</label>
+                        <input type="text" name="interests" class="form-control premium-input w-100"
+                            placeholder="e.g. Java, Python, DBMS">
+                    </div>
+                    <button type="submit" class="btn-premium w-100 py-3 fs-5">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>
